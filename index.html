@@ -472,9 +472,13 @@
         <span class="lang-en">See how it works</span>
       </h2>
       <div class="video-wrap">
-        <video controls playsinline preload="metadata" poster="meddesk-video-v5.jpg">
+        <video class="lang-es" controls playsinline preload="metadata" poster="meddesk-video-v5.jpg">
           <source src="meddesk-video-v5.mp4" type="video/mp4">
           <a href="meddesk-video-v5.mp4">meddesk-video-v5.mp4</a>
+        </video>
+        <video class="lang-en" controls playsinline preload="metadata" poster="meddesk-video-v5-en.jpg">
+          <source src="meddesk-video-v5-en.mp4" type="video/mp4">
+          <a href="meddesk-video-v5-en.mp4">meddesk-video-v5-en.mp4</a>
         </video>
       </div>
     </section>
@@ -929,6 +933,12 @@
           var next = current === "es" ? "en" : "es";
           document.body.setAttribute("data-lang", next);
           document.documentElement.setAttribute("lang", next);
+          var videos = document.querySelectorAll("#como-funciona video");
+          for (var i = 0; i < videos.length; i++) {
+            if (videos[i].classList.contains("lang-" + current) && !videos[i].paused) {
+              videos[i].pause();
+            }
+          }
         });
       }
     })();
