@@ -178,6 +178,8 @@
       gap: 16px;
     }
 
+    .video-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #000; }
+    .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -372,6 +374,19 @@
           <span class="lang-es">Idiomas: inglés ↔ español. ¿Necesitas otro idioma? Escríbenos a <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
           <span class="lang-en">Languages: English ↔ Spanish. Need another language? Email us at <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
         </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <h2>
+        <span class="lang-es">Cómo funciona (video de 50 segundos)</span>
+        <span class="lang-en">How it works (50-second video)</span>
+      </h2>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="como-funciona.jpg">
+          <source src="como-funciona.mp4" type="video/mp4">
+          <a href="como-funciona.mp4">como-funciona.mp4</a>
+        </video>
       </div>
     </section>
 
