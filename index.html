@@ -330,6 +330,70 @@
       .privacy-box, .card, .trial-banner { padding: 18px; }
       .download-notice { padding: 12px 14px; font-size: 0.9rem; }
     }
+
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-box p {
+      margin: 0 0 14px;
+      font-size: 1rem;
+    }
+
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-box .story-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .trial-cta {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trial-cta-lead {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .closing-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .closing-box h2 {
+      margin-bottom: 12px;
+    }
+
+    .closing-box p {
+      max-width: 660px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 440px) {
+      .story-box, .closing-box { padding: 18px; }
+    }
   </style>
 </head>
 <body data-lang="es">
@@ -354,12 +418,12 @@
   <main id="top" class="container">
     <section class="hero">
       <h1>
-        <span class="lang-es">Apoyo en tiempo real para interpretación médica</span>
-        <span class="lang-en">Real-time support for medical interpretation</span>
+        <span class="lang-es">Tecnología del lado del intérprete médico</span>
+        <span class="lang-en">Technology on the medical interpreter's side</span>
       </h1>
       <p class="subtitle">
-        <span class="lang-es">Escucha la llamada directamente desde tu computadora, muestra la transcripción bilingüe al instante y te ayuda con términos médicos y notas sin estorbar.</span>
-        <span class="lang-en">Listens to the call directly on your computer, displays live bilingual transcription, and assists with medical terms and session notes without getting in your way.</span>
+        <span class="lang-es">Una herramienta de apoyo en tiempo real creada por un intérprete que la usa a diario desde hace más de un año. Escucha la llamada desde tu computadora, muestra la transcripción bilingüe al instante y te ayuda con términos médicos y notas, para que tú te concentres en las personas.</span>
+        <span class="lang-en">A real-time support tool created by an interpreter who has used it daily on calls for over a year. It listens directly on your computer, displays live bilingual transcription, and helps with medical terms and notes, so you can stay focused on the people.</span>
       </p>
       <div class="cta-wrap">
         <a class="btn-download" id="downloadLink" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
@@ -367,8 +431,8 @@
           <span class="lang-en">Download for Windows</span>
         </a>
         <div class="meta-note">
-          <span class="lang-es">Versión 4.1 · 1,1 GB</span>
-          <span class="lang-en">Version 4.1 · 1.1 GB</span>
+          <span class="lang-es">Versión 4.1 · 1,1 GB · 3 días de prueba gratis, sin tarjeta</span>
+          <span class="lang-en">Version 4.1 · 1.1 GB · 3-day free trial, no card required</span>
         </div>
         <div class="meta-note">
           <span class="lang-es">Idiomas: inglés ↔ español. ¿Necesitas otro idioma? Escríbenos a <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
@@ -377,10 +441,35 @@
       </div>
     </section>
 
+    <section id="por-que">
+      <h2>
+        <span class="lang-es">Por qué existe MEDDESK</span>
+        <span class="lang-en">Why MEDDESK exists</span>
+      </h2>
+      <div class="story-box">
+        <p>
+          <span class="lang-es">Hoy se habla mucho de sistemas de inteligencia artificial pensados para reemplazar al intérprete. Quienes trabajamos en llamadas médicas sabemos que interpretar no consiste en cambiar unas palabras por otras: una máquina puede perder el contexto, la intención, el tono, las emociones y los matices culturales, y no se detiene a pedir una aclaración cuando algo no tiene sentido. En una consulta médica, eso pone en riesgo la seguridad, la dignidad y la humanidad de los pacientes con dominio limitado del inglés (LEP), además del trabajo de los intérpretes profesionales.</span>
+          <span class="lang-en">There is a lot of talk today about AI systems designed to replace interpreters. Those of us who take medical calls know that interpreting is not just swapping words: a machine can miss context, intent, tone, emotion, and cultural nuance, and it does not pause to ask for clarification when something does not make sense. In a healthcare setting, that puts the safety, dignity, and humanity of patients with limited English proficiency (LEP) at risk, along with the livelihood of professional interpreters.</span>
+        </p>
+        <p>
+          <span class="lang-es">MEDDESK nació con la idea opuesta: poner la tecnología a tu favor, no en tu lugar. Está pensada para potenciar al intérprete humano y que puedas hacer lo que mejor haces —comprender, verificar y acompañar— con pasión, solidaridad, empatía y mayor tranquilidad.</span>
+          <span class="lang-en">MEDDESK was built with the opposite idea: putting technology on your side, not in your place. It is designed to support the human interpreter so you can do what you do best—understand, verify, and be present—with passion, solidarity, empathy, and greater peace of mind.</span>
+        </p>
+        <p>
+          <span class="lang-es">Durante la llamada, puede ayudarte con parte de la carga mecánica: mantener a la vista lo que se acaba de decir en ambos idiomas y consultar términos médicos o medicamentos cuando los necesites. El criterio, la voz y la sensibilidad siguen siendo tuyos.</span>
+          <span class="lang-en">During a call, it can help carry part of the mechanical load—keeping what was just said visible in both languages and letting you look up medical terms or medications when you need them. The judgment, voice, and human sensitivity remain yours.</span>
+        </p>
+        <p class="story-note">
+          <span class="lang-es">De intérprete a intérprete: esta herramienta fue creada por un intérprete médico que la usa a diario en sus llamadas desde hace más de un año, y cada función responde a necesidades reales del turno.</span>
+          <span class="lang-en">From one interpreter to another: this tool was created by a medical interpreter who has used it daily on calls for over a year, and every feature comes from real needs on the job.</span>
+        </p>
+      </div>
+    </section>
+
     <section id="como-funciona">
       <h2>
-        <span class="lang-es">Cómo funciona (video de 50 segundos)</span>
-        <span class="lang-en">How it works (50-second video)</span>
+        <span class="lang-es">Míralo en un minuto</span>
+        <span class="lang-en">See it in one minute</span>
       </h2>
       <div class="video-wrap">
         <video controls playsinline preload="metadata" poster="como-funciona.jpg">
@@ -649,6 +738,20 @@
             If an authorized representative gave you a code, enter it during sign-up to unlock a full 7-day trial.
           </span>
         </div>
+        <div class="trial-cta">
+          <p class="trial-cta-lead">
+            <span class="lang-es">Pruébalo 3 días y decide por ti mismo</span>
+            <span class="lang-en">Try it for 3 days and decide for yourself</span>
+          </p>
+          <a class="btn-download" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+            <span class="lang-es">Descargar y empezar prueba gratis</span>
+            <span class="lang-en">Download and start free trial</span>
+          </a>
+          <div class="meta-note">
+            <span class="lang-es">No hace falta tarjeta. Descárgalo, úsalo en tus llamadas reales y comprueba si te sirve.</span>
+            <span class="lang-en">No credit card required. Download it, try it on your real calls, and see if it works for you.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -779,6 +882,25 @@
           <span class="lang-en">Check your spam or junk folder, or wait 60 seconds and click "Resend code".</span>
         </p>
       </details>
+    </section>
+
+    <section id="cierre">
+      <div class="closing-box">
+        <h2>
+          <span class="lang-es">De intérprete a intérprete</span>
+          <span class="lang-en">From one interpreter to another</span>
+        </h2>
+        <p>
+          <span class="lang-es">La mejor forma de saber si MEDDESK te ayuda en tu día a día es probarlo en tus propias llamadas. Tienes 3 días gratis al registrarte, sin tarjeta, para verlo con calma y decidir por ti mismo.</span>
+          <span class="lang-en">The best way to know if MEDDESK helps in your day-to-day work is to try it on your own calls. You have 3 days free upon sign-up, with no card required, to test it at your own pace and decide for yourself.</span>
+        </p>
+        <div class="cta-wrap">
+          <a class="btn-download" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+            <span class="lang-es">Descargar para Windows</span>
+            <span class="lang-en">Download for Windows</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
