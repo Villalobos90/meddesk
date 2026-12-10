@@ -10,16 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #060b16;
+      --bg: #050a18;
       --bg-elevated: #0b1324;
-      --surface: rgba(15, 23, 42, 0.72);
+      --surface: rgba(8, 14, 28, 0.64);
       --surface-solid: #0f172a;
-      --surface-alt: rgba(30, 41, 59, 0.55);
+      --surface-alt: rgba(30, 41, 59, 0.52);
       --text: #f8fafc;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.38);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
       --accent: #38bdf8;
       --accent-blue: #2563eb;
       --accent-indigo: #6366f1;
@@ -28,8 +28,9 @@
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.12);
-      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
-      --glow: 0 10px 34px rgba(37, 99, 235, 0.35);
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.58);
+      --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --glow: 0 10px 34px rgba(37, 99, 235, 0.38);
       --radius: 18px;
     }
 
@@ -38,15 +39,62 @@
     body {
       margin: 0;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(37, 99, 235, 0.24), transparent 70%),
-        radial-gradient(ellipse 50% 35% at 85% 18%, rgba(56, 189, 248, 0.12), transparent 65%),
-        radial-gradient(ellipse 45% 30% at 12% 35%, rgba(99, 102, 241, 0.10), transparent 65%);
+      background-color: #050a18;
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    /* Animated Layered Background */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: #050a18;
+    }
+
+    .bg-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      filter: blur(6px) saturate(1.25);
+      transform: scale(1.04);
+      display: block;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.95), transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.95), transparent 85%);
+    }
+
+    .bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, transparent 40%, rgba(5, 10, 24, 0.62) 100%),
+        linear-gradient(180deg, rgba(5, 10, 24, 0.25) 0%, rgba(5, 10, 24, 0.14) 50%, rgba(5, 10, 24, 0.55) 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-canvas { display: none; }
     }
 
     h1, h2, h3, .brand {
@@ -439,9 +487,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow), var(--glass-spec);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -565,12 +613,13 @@
 
     /* Privacy */
     .privacy-panel {
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.84) 55%);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.11), rgba(8, 14, 28, 0.66) 55%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: var(--radius);
       padding: 26px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow), var(--glass-spec);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .privacy-header {
@@ -635,8 +684,9 @@
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 26px 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow), var(--glass-spec);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .story-box p {
@@ -664,12 +714,15 @@
     }
 
     .trial-banner {
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(11, 19, 36, 0.96));
+      background: linear-gradient(160deg, rgba(8, 14, 28, 0.72), rgba(11, 19, 36, 0.78));
       border-radius: 19px;
       padding: 28px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--glass-spec);
     }
 
     .trial-card {
@@ -841,7 +894,9 @@
       border-radius: 14px;
       padding: 16px 20px;
       margin-bottom: 12px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--glass-spec);
       transition: border-color 0.15s ease;
     }
 
@@ -886,12 +941,14 @@
     /* Closing CTA */
     .closing-box {
       background:
-        radial-gradient(ellipse 70% 80% at 50% 0%, rgba(37, 99, 235, 0.22), transparent 70%),
-        var(--surface);
+        radial-gradient(ellipse 70% 80% at 50% 0%, rgba(37, 99, 235, 0.24), transparent 70%),
+        rgba(8, 14, 28, 0.66);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 38px 28px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), var(--glass-spec);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       text-align: center;
     }
 
@@ -967,6 +1024,12 @@
   </style>
 </head>
 <body data-lang="es">
+  <div class="bg-stage" aria-hidden="true">
+    <img class="bg-gif" src="bg-ambient.gif" alt="">
+    <div class="bg-grid"></div>
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+    <div class="bg-vignette"></div>
+  </div>
   <script>
     // Única constante del enlace de descarga (cambiar aquí si cambia el release).
     const DOWNLOAD_URL = "https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe";
@@ -1778,6 +1841,94 @@
         for (var k = 0; k < reveals.length; k++) {
           reveals[k].classList.add("is-visible");
         }
+      }
+
+      var canvas = document.getElementById("bgCanvas");
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && !reduceMotion) {
+        var ctx = canvas.getContext("2d");
+        var w = 0, h = 0, dpr = 1;
+        var mouse = { x: 0.5, y: 0.35, active: false };
+        var particles = [];
+        for (var pIdx = 0; pIdx < 28; pIdx++) {
+          particles.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.00028,
+            vy: (Math.random() - 0.5) * 0.00022 - 0.00008,
+            r: 1.1 + Math.random() * 1.9,
+            a: 0.25 + Math.random() * 0.45,
+            hue: pIdx % 3 === 0 ? "56, 189, 248" : (pIdx % 3 === 1 ? "129, 140, 248" : "16, 185, 129")
+          });
+        }
+        function resizeCanvas() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          w = canvas.width = Math.floor(window.innerWidth * dpr);
+          h = canvas.height = Math.floor(window.innerHeight * dpr);
+        }
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("mousemove", function (e) {
+          mouse.x = e.clientX / Math.max(1, window.innerWidth);
+          mouse.y = e.clientY / Math.max(1, window.innerHeight);
+          mouse.active = true;
+        });
+
+        var t0 = performance.now();
+        function drawFrame(now) {
+          var t = (now - t0) * 0.001;
+          ctx.clearRect(0, 0, w, h);
+
+          if (mouse.active) {
+            var gx = mouse.x * w;
+            var gy = mouse.y * h;
+            var grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, 240 * dpr);
+            grad.addColorStop(0, "rgba(56, 189, 248, 0.13)");
+            grad.addColorStop(0.5, "rgba(37, 99, 235, 0.05)");
+            grad.addColorStop(1, "rgba(5, 10, 24, 0)");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          var waves = [
+            { yBase: 0.30, amp: 24, freq: 2.3, speed: 0.55, color: "rgba(56, 189, 248, 0.16)", lw: 1.4 },
+            { yBase: 0.54, amp: 30, freq: 1.8, speed: -0.42, color: "rgba(99, 102, 241, 0.14)", lw: 1.3 },
+            { yBase: 0.78, amp: 18, freq: 2.8, speed: 0.36, color: "rgba(16, 185, 129, 0.11)", lw: 1.1 }
+          ];
+          for (var wIdx = 0; wIdx < waves.length; wIdx++) {
+            var wv = waves[wIdx];
+            ctx.beginPath();
+            ctx.lineWidth = wv.lw * dpr;
+            ctx.strokeStyle = wv.color;
+            var steps = 56;
+            for (var s = 0; s <= steps; s++) {
+              var u = s / steps;
+              var px = u * w;
+              var py = wv.yBase * h + Math.sin(u * Math.PI * 2 * wv.freq + t * wv.speed) * wv.amp * dpr
+                + Math.cos(u * Math.PI * 3.4 - t * (wv.speed * 0.7)) * (wv.amp * 0.45) * dpr;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+
+          for (var k = 0; k < particles.length; k++) {
+            var pt = particles[k];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.x < -0.02) pt.x = 1.02;
+            if (pt.x > 1.02) pt.x = -0.02;
+            if (pt.y < -0.02) pt.y = 1.02;
+            if (pt.y > 1.02) pt.y = -0.02;
+            ctx.beginPath();
+            ctx.fillStyle = "rgba(" + pt.hue + ", " + pt.a + ")";
+            ctx.arc(pt.x * w, pt.y * h, pt.r * dpr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(drawFrame);
+        }
+        requestAnimationFrame(drawFrame);
       }
     })();
   </script>
