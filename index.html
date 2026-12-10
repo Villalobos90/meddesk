@@ -4,272 +4,819 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MEDDESK — Apoyo en tiempo real para interpretación médica</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --surface-alt: #162032;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #38bdf8;
-        --accent-hover: #0ea5e9;
-        --accent-soft: rgba(56, 189, 248, 0.12);
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      }
+      --bg: #060b16;
+      --bg-elevated: #0b1324;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --surface-alt: rgba(30, 41, 59, 0.55);
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --accent: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-indigo: #6366f1;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      --glow: 0 10px 34px rgba(37, 99, 235, 0.35);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(37, 99, 235, 0.24), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 18%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(ellipse 45% 30% at 12% 35%, rgba(99, 102, 241, 0.10), transparent 65%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
     }
 
     [data-lang="en"] .lang-es { display: none !important; }
     [data-lang="es"] .lang-en { display: none !important; }
-    .ss-wrap { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 4px; }
-    .ss-figure { display: block; flex: 1 1 260px; max-width: 340px; height: auto; color: var(--text); }
-    .card .compat-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.98rem; }
-    .compat-list { margin: 0 0 16px; padding-left: 20px; }
-    .compat-list li { margin-bottom: 6px; }
-    .ss-figure.app-figure { flex: 1 1 100%; width: 100%; max-width: 100%; }
-    .app-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    @media (max-width: 640px) { .ss-figure.app-figure { min-width: 600px; } }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
+    /* Header */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 11, 22, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      background: var(--surface);
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      gap: 12px;
+      padding: 12px 0;
+      gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
+      gap: 10px;
       color: var(--text);
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.12rem;
       letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
+
+    .brand:hover { text-decoration: none; }
 
     .brand img {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: 9px;
       object-fit: cover;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
-      background: var(--surface-alt);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.7);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .lang-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--border-strong);
     }
 
+    .lang-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    [data-lang="es"] .lang-chip-es,
+    [data-lang="en"] .lang-chip-en {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      color: #ffffff;
+    }
+
+    .btn-nav-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-nav-dl:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
     .hero {
-      padding: 54px 0 44px;
+      padding: 64px 0 36px;
       text-align: center;
+      position: relative;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      margin: 0 auto 18px;
+      max-width: 840px;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+    }
+
+    .grad-text {
+      background: linear-gradient(125deg, #f8fafc 10%, #7dd3fc 52%, #60a5fa 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero .subtitle {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 1.03rem;
+      padding: 15px 28px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 40px rgba(37, 99, 235, 0.5);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: rgba(15, 23, 42, 0.76);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.72);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      margin: 0 auto;
+      max-width: 820px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .trust-item a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    /* Video Showcase */
+    .showcase-section {
+      padding-top: 22px;
+      padding-bottom: 48px;
+    }
+
+    .showcase-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(99, 102, 241, 0.3), rgba(148, 163, 184, 0.16));
+      box-shadow: 0 28px 80px rgba(2, 6, 23, 0.78), 0 0 70px rgba(37, 99, 235, 0.18);
+    }
+
+    .showcase-inner {
+      background: #070d1a;
+      border-radius: 19px;
+      overflow: hidden;
+    }
+
+    .showcase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .cta-wrap {
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.28);
+    }
+
+    .window-dots span:nth-child(1) { background: rgba(248, 113, 113, 0.72); }
+    .window-dots span:nth-child(2) { background: rgba(251, 191, 36, 0.72); }
+    .window-dots span:nth-child(3) { background: rgba(52, 211, 153, 0.72); }
+
+    .showcase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .video-wrap {
+      background: #020617;
+    }
+
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Glass Cards & Bento Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+    }
+
+    /* Compatibility */
+    .platform-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+
+    .platform-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .card .compat-lead {
+      margin: 0 0 16px;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 18px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--emerald);
+    }
+
+    .ss-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 14px 0 4px;
+    }
+
+    .ss-figure {
+      display: block;
+      flex: 1 1 260px;
+      max-width: 340px;
+      height: auto;
+      color: var(--text);
+    }
+
+    .ss-figure.app-figure {
+      flex: 1 1 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .app-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .ss-figure.app-figure { min-width: 600px; }
+    }
+
+    /* Privacy */
+    .privacy-panel {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.84) 55%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .privacy-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .shield-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .privacy-item {
+      background: rgba(6, 11, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .privacy-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .privacy-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .privacy-foot {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Story */
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .story-box p {
+      margin: 0 0 14px;
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    .story-callout {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Trial Banner */
+    .trial-frame {
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.5), rgba(37, 99, 235, 0.4), rgba(99, 102, 241, 0.35));
+      box-shadow: var(--shadow);
+    }
+
+    .trial-banner {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(11, 19, 36, 0.96));
+      border-radius: 19px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trial-card {
+      background: rgba(30, 41, 59, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .trial-card.is-bonus {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .bonus-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .trial-card strong {
+      display: block;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .trial-card p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .trial-cta {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
     }
 
-    .btn-download {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
+    .trial-cta-lead {
+      margin: 0 0 2px;
+      font-size: 1.16rem;
       font-weight: 700;
-      font-size: 1.08rem;
-      padding: 15px 30px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .btn-download { color: #0f172a; }
-    }
-
-    .btn-download:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+      color: var(--text);
     }
 
     .meta-note {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
-    section {
-      padding: 36px 0;
-    }
-
-    h2 {
-      margin: 0 0 18px;
-      font-size: 1.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .video-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #000; }
-    .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
+    /* Requirements & Steps */
+    .reqs {
+      list-style: none;
       margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .privacy-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .privacy-box p {
-      margin: 0 0 12px;
-    }
-
-    .privacy-box p:last-child {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .trial-banner {
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      padding: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      gap: 12px;
     }
 
-    .trial-item strong {
-      display: block;
-      font-size: 1.1rem;
-      margin-bottom: 4px;
+    .reqs li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-soft);
     }
 
-    .steps, .reqs {
+    .steps {
+      list-style: none;
       margin: 0;
-      padding-left: 20px;
+      padding: 0;
+      counter-reset: step-counter;
+      display: grid;
+      gap: 18px;
     }
 
-    .steps li, .reqs li {
-      margin-bottom: 10px;
+    .steps > li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 44px;
+      color: var(--text-soft);
     }
 
-    .notice {
-      margin-top: 12px;
-      padding: 14px 16px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
+    .steps > li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
     }
 
     .download-notice {
-      margin: 10px 0 4px;
-      border-left: 4px solid var(--accent);
+      margin: 12px 0 4px;
+      padding: 16px 18px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
       font-size: 0.92rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .card .download-notice .notice-title {
       margin: 0 0 6px;
-      color: var(--text);
+      color: #fde68a;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .card .download-notice p {
-      margin: 0 0 6px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      margin: 0 0 8px;
+      color: var(--text-soft);
+      font-size: 0.91rem;
     }
 
     .download-notice .notice-steps {
@@ -279,103 +826,71 @@
     }
 
     .download-notice .notice-steps li {
-      margin-bottom: 2px;
-    }
-
-    .download-notice .notice-steps li:last-child {
-      margin-bottom: 0;
+      margin-bottom: 3px;
     }
 
     .card .download-notice .notice-edge {
       margin: 8px 0 0;
+      color: var(--muted);
     }
 
+    /* FAQ */
     details {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.15s ease;
+    }
+
+    details:hover,
+    details[open] {
+      border-color: var(--border-strong);
     }
 
     summary {
       font-weight: 600;
-      cursor: pointer;
-    }
-
-    details p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
-      padding: 26px 0 36px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 440px) {
-      .hero { padding: 38px 0 30px; }
-      .btn-download { width: 100%; text-align: center; padding: 14px 18px; }
-      .privacy-box, .card, .trial-banner { padding: 18px; }
-      .download-notice { padding: 12px 14px; font-size: 0.9rem; }
-    }
-
-    .story-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .story-box p {
-      margin: 0 0 14px;
       font-size: 1rem;
-    }
-
-    .story-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .story-box .story-note {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .trial-cta {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      cursor: pointer;
+      list-style: none;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-    }
-
-    .trial-cta-lead {
-      margin: 0 0 4px;
-      font-size: 1.12rem;
-      font-weight: 700;
+      justify-content: space-between;
+      gap: 14px;
       color: var(--text);
     }
 
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* Closing CTA */
     .closing-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 26px;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 0%, rgba(37, 99, 235, 0.22), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 38px 28px;
       box-shadow: var(--shadow);
       text-align: center;
     }
@@ -385,14 +900,69 @@
     }
 
     .closing-box p {
-      max-width: 660px;
-      margin: 0 auto 20px;
-      color: var(--muted);
-      font-size: 1rem;
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: var(--text-soft);
+      font-size: 1.02rem;
     }
 
-    @media (max-width: 440px) {
-      .story-box, .closing-box { padding: 18px; }
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      padding: 28px 0 38px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-dot { animation: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .privacy-grid { grid-template-columns: 1fr; }
+      .trial-banner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 28px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-download, .btn-secondary { width: 100%; }
+      .btn-nav-dl { display: none; }
+      .card, .privacy-panel, .story-box, .trial-banner, .closing-box { padding: 20px; }
+      .steps > li { padding-left: 38px; }
+      .steps > li::before { width: 26px; height: 26px; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -408,44 +978,484 @@
         <img src="icon.png" alt="MEDDESK">
         <span>MEDDESK</span>
       </a>
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Cambiar idioma">
-        <span class="lang-es">English</span>
-        <span class="lang-en">Español</span>
-      </button>
+
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="#como-funciona">
+          <span class="lang-es">Demo</span>
+          <span class="lang-en">Demo</span>
+        </a>
+        <a href="#funciones">
+          <span class="lang-es">Funciones</span>
+          <span class="lang-en">Features</span>
+        </a>
+        <a href="#privacidad">
+          <span class="lang-es">Privacidad</span>
+          <span class="lang-en">Privacy</span>
+        </a>
+        <a href="#instalar">
+          <span class="lang-es">Instalar</span>
+          <span class="lang-en">Install</span>
+        </a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Cambiar idioma">
+          <span class="lang-chip lang-chip-es">ES</span>
+          <span class="lang-chip lang-chip-en">EN</span>
+        </button>
+        <a class="btn-nav-dl btn-download-sync" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+          <span class="lang-es">Descargar</span>
+          <span class="lang-en">Download</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <section class="hero">
+      <div class="hero-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="lang-es">100% Local · Windows 10/11 · Inglés ↔ Español</span>
+        <span class="lang-en">100% Local · Windows 10/11 · English ↔ Spanish</span>
+      </div>
+
       <h1>
-        <span class="lang-es">Tecnología del lado del intérprete médico</span>
-        <span class="lang-en">Technology on the medical interpreter's side</span>
+        <span class="lang-es">Tecnología <span class="grad-text">del lado del intérprete médico</span></span>
+        <span class="lang-en">Technology <span class="grad-text">on the medical interpreter's side</span></span>
       </h1>
+
       <p class="subtitle">
         <span class="lang-es">Una herramienta de apoyo en tiempo real creada por un intérprete que la usa a diario desde hace más de un año. Escucha la llamada desde tu computadora, muestra la transcripción bilingüe al instante y te ayuda con términos médicos y notas, para que tú te concentres en las personas.</span>
         <span class="lang-en">A real-time support tool created by an interpreter who has used it daily on calls for over a year. It listens directly on your computer, displays live bilingual transcription, and helps with medical terms and notes, so you can stay focused on the people.</span>
       </p>
-      <div class="cta-wrap">
-        <a class="btn-download" id="downloadLink" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+
+      <div class="hero-actions">
+        <a class="btn-download btn-download-sync" id="downloadLink" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
           <span class="lang-es">Descargar para Windows</span>
           <span class="lang-en">Download for Windows</span>
         </a>
-        <div class="meta-note">
-          <span class="lang-es">Versión 4.1 · 1,1 GB · 3 días de prueba gratis, sin tarjeta</span>
-          <span class="lang-en">Version 4.1 · 1.1 GB · 3-day free trial, no card required</span>
+        <a class="btn-secondary" href="#como-funciona">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6,4 20,12 6,20"/>
+          </svg>
+          <span class="lang-es">Ver demo en acción</span>
+          <span class="lang-en">Watch live demo</span>
+        </a>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item">
+          <span class="lang-es">Versión 4.1 · 1,1 GB</span>
+          <span class="lang-en">Version 4.1 · 1.1 GB</span>
         </div>
-        <div class="meta-note">
-          <span class="lang-es">Idiomas: inglés ↔ español. ¿Necesitas otro idioma? Escríbenos a <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
-          <span class="lang-en">Languages: English ↔ Spanish. Need another language? Email us at <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
+        <div class="trust-item">
+          <span class="lang-es">3 días de prueba gratis · Sin tarjeta</span>
+          <span class="lang-en">3-day free trial · No card required</span>
+        </div>
+        <div class="trust-item">
+          <span class="lang-es">Sin cables virtuales</span>
+          <span class="lang-en">No virtual audio cables</span>
+        </div>
+        <div class="trust-item">
+          <span class="lang-es">¿Otro idioma? <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
+          <span class="lang-en">Another language? <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a></span>
         </div>
       </div>
     </section>
 
-    <section id="por-que">
-      <h2>
-        <span class="lang-es">Por qué existe MEDDESK</span>
-        <span class="lang-en">Why MEDDESK exists</span>
-      </h2>
+    <section id="como-funciona" class="showcase-section reveal">
+      <div class="showcase-frame">
+        <div class="showcase-inner">
+          <div class="showcase-bar">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="lang-es">MEDDESK v4.1 · Mira cómo funciona en una llamada real</span>
+              <span class="lang-en">MEDDESK v4.1 · See how it works on a live call</span>
+            </div>
+            <span class="showcase-badge">
+              <span class="lang-es">Demo 1080p</span>
+              <span class="lang-en">1080p Demo</span>
+            </span>
+          </div>
+          <div class="video-wrap">
+            <video class="lang-es" controls playsinline preload="metadata" poster="meddesk-video-v7.jpg">
+              <source src="meddesk-video-v7.mp4" type="video/mp4">
+              <a href="meddesk-video-v7.mp4">meddesk-video-v7.mp4</a>
+            </video>
+            <video class="lang-en" controls playsinline preload="metadata" poster="meddesk-video-v7-en.jpg">
+              <source src="meddesk-video-v7-en.mp4" type="video/mp4">
+              <a href="meddesk-video-v7-en.mp4">meddesk-video-v7-en.mp4</a>
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Capacidades principales</span>
+          <span class="lang-en">Core capabilities</span>
+        </span>
+        <h2>
+          <span class="lang-es">Qué hace MEDDESK en tu turno</span>
+          <span class="lang-en">What MEDDESK does on your shift</span>
+        </h2>
+      </div>
+      <div class="bento-grid">
+        <article class="card feature-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="8" height="16" rx="2"/>
+              <rect x="13" y="4" width="8" height="16" rx="2"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="lang-es">Transcripción en vivo en dos columnas</span>
+            <span class="lang-en">Live two-column transcription</span>
+          </h3>
+          <p>
+            <span class="lang-es">Separa inglés y español en tiempo real para seguir cada cifra, dosis, número de teléfono y giro de la conversación con claridad.</span>
+            <span class="lang-en">Separates English and Spanish in real time so you can follow every number, dosage, phone number, and turn clearly throughout the call.</span>
+          </p>
+        </article>
+
+        <article class="card feature-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6"/>
+              <path d="m4 14 6-6 2-3"/>
+              <path d="M2 5h12"/>
+              <path d="M7 2h1"/>
+              <path d="m22 22-5-10-5 10"/>
+              <path d="M14 18h6"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="lang-es">Traducción al instante</span>
+            <span class="lang-en">Instant translation</span>
+          </h3>
+          <p>
+            <span class="lang-es">Traduce bloques completos o términos puntuales entre inglés y español, funcionando también sin conexión.</span>
+            <span class="lang-en">Translates full segments or individual terms between English and Spanish, including offline support on your computer.</span>
+          </p>
+        </article>
+
+        <article class="card feature-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 20.5 10 21a2 2 0 0 1-2.828 0L3 16.828a2 2 0 0 1 0-2.828l.5-.5"/>
+              <path d="m14.5 6.5 3 3"/>
+              <rect x="8.5" y="2.5" width="13" height="10" rx="5" transform="rotate(45 15 7.5)"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="lang-es">Búsqueda de términos médicos</span>
+            <span class="lang-en">Medical term lookup</span>
+          </h3>
+          <p>
+            <span class="lang-es">Consulta rápida de medicamentos, abreviaturas y vocabulario clínico sin perder el hilo de la sesión.</span>
+            <span class="lang-en">Quick lookup for medications, abbreviations, and clinical vocabulary without losing track of the session.</span>
+          </p>
+        </article>
+
+        <article class="card feature-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="lang-es">Notas de la llamada + F2</span>
+            <span class="lang-en">Call notes + F2</span>
+          </h3>
+          <p>
+            <span class="lang-es">Panel de apuntes integrado para anotar nombres, cifras y datos clave, traducir tus notas con una tecla y limpiar al colgar.</span>
+            <span class="lang-en">Built-in scratchpad to jot down names, numbers, and key details, translate notes in one keypress, and clear when the call ends.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Cero fricción</span>
+          <span class="lang-en">Zero friction</span>
+        </span>
+        <h2>
+          <span class="lang-es">Funciona con cualquier programa de llamadas</span>
+          <span class="lang-en">Works with any calling app</span>
+        </h2>
+      </div>
+      <div class="card">
+        <div class="platform-chips">
+          <span class="platform-chip">Zoom</span>
+          <span class="platform-chip">Microsoft Teams</span>
+          <span class="platform-chip">Webex</span>
+          <span class="platform-chip">Google Meet</span>
+          <span class="platform-chip">Chrome / Edge</span>
+          <span class="platform-chip">Softphones OPI/VRI</span>
+        </div>
+
+        <p class="compat-lead lang-es">
+          MEDDESK no es una extensión del navegador: escucha directamente el sonido que sale de la computadora —audífonos y altavoces a la vez— y lo transcribe en dos carriles, inglés y español. Por eso funciona con cualquier programa que suene en la PC. No hace falta instalar nada en esos programas ni conectarse a ellos. Tampoco usa su micrófono: captura solo el sonido de salida del médico y del paciente, y la transcripción ocurre en la computadora.
+        </p>
+        <p class="compat-lead lang-en">
+          MEDDESK is not a browser extension: it listens directly to the sound coming out of your computer—headphones and speakers at the same time—and transcribes it into two lanes, English and Spanish. That means it works with any app playing audio on your PC. There is nothing to install inside those apps and no integration to connect. It does not use your microphone either: it only captures the outgoing audio from the doctor and patient, and transcription happens on your computer.
+        </p>
+
+        <ul class="check-list lang-es">
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Sin extensiones ni complementos</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Escucha audífonos y altavoces a la vez</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>No usa su micrófono: solo la voz del médico y del paciente</span>
+          </li>
+        </ul>
+        <ul class="check-list lang-en">
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>No browser extensions or add-ons</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Listens to headphones and speakers at the same time</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Does not use your microphone: only the doctor's and patient's voices</span>
+          </li>
+        </ul>
+
+        <div class="ss-wrap app-wrap lang-es" title="Ilustración: el sonido saliente de cualquier programa de llamadas (Zoom, Teams, navegador o softphone) pasa a MEDDESK, que transcribe en dos carriles, inglés y español.">
+          <svg class="ss-figure app-figure" viewBox="0 0 720 272" role="img" aria-label="Ilustración: cualquier programa de llamadas (Zoom, Teams, Navegador, Softphone) envía el sonido de la PC a MEDDESK, que muestra la transcripción en carriles ENGLISH y ESPAÑOL" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, system-ui, sans-serif">
+            <title>Cualquier programa de llamadas envía el sonido de la PC a MEDDESK con transcripción en carriles ENGLISH y ESPAÑOL</title>
+            <rect x="8" y="10" width="186" height="252" rx="10" fill="rgba(30,41,59,0.55)" stroke="rgba(148,163,184,0.25)" stroke-width="1.5"/>
+            <path d="M18 10 h166 a10 10 0 0 1 10 10 v22 h-186 v-22 a10 10 0 0 1 10 -10 z" fill="rgba(15,23,42,0.9)"/>
+            <line x1="8" y1="42" x2="194" y2="42" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+            <circle cx="22" cy="26" r="3" fill="#f87171"/>
+            <circle cx="32" cy="26" r="3" fill="#fbbf24"/>
+            <circle cx="42" cy="26" r="3" fill="#34d399"/>
+            <text x="54" y="30" fill="#f8fafc" font-size="11" font-weight="600">Llamada en curso</text>
+            <rect x="20" y="56" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="58" y="80" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Zoom</text>
+            <rect x="106" y="56" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="144" y="80" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Teams</text>
+            <rect x="20" y="106" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="58" y="130" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Navegador</text>
+            <rect x="106" y="106" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="144" y="130" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Softphone</text>
+            <text x="101" y="166" fill="#94a3b8" font-size="10" text-anchor="middle">Webex · Meet · plataforma</text>
+            <rect x="24" y="184" width="154" height="60" rx="8" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+            <path d="M44 207 h7 l9 -8 v30 l-9 -8 h-7 z" fill="#38bdf8"/>
+            <path d="M66 206 a11 11 0 0 1 0 16" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M72 200 a19 19 0 0 1 0 28" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+            <path d="M78 195 a26 26 0 0 1 0 38" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <text x="92" y="211" fill="#f8fafc" font-size="10.5" font-weight="600">Audio saliente</text>
+            <text x="92" y="225" fill="#94a3b8" font-size="9.5">Sin micrófono</text>
+            <rect x="200" y="96" width="100" height="24" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="250" y="112" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">Sonido de la PC</text>
+            <line x1="204" y1="136" x2="292" y2="136" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="289,128 302,136 289,144" fill="#38bdf8"/>
+            <text x="250" y="156" fill="#94a3b8" font-size="9.5" text-anchor="middle">Audífonos</text>
+            <text x="250" y="169" fill="#94a3b8" font-size="9.5" text-anchor="middle">y altavoces</text>
+            <rect x="308" y="10" width="404" height="252" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>
+            <path d="M318 10 h384 a10 10 0 0 1 10 10 v22 h-404 v-22 a10 10 0 0 1 10 -10 z" fill="rgba(30,41,59,0.75)"/>
+            <line x1="308" y1="42" x2="712" y2="42" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+            <circle cx="324" cy="26" r="4.5" fill="#38bdf8"/>
+            <text x="336" y="30" fill="#f8fafc" font-size="12" font-weight="700" letter-spacing="0.5">MEDDESK</text>
+            <text x="698" y="30" fill="#34d399" font-size="9.5" text-anchor="end">Transcripción local</text>
+            <rect x="318" y="52" width="188" height="200" rx="8" fill="rgba(30,41,59,0.48)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="330" y="70" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="0.6">ENGLISH</text>
+            <line x1="326" y1="78" x2="498" y2="78" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+            <rect x="326" y="86" width="172" height="76" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="334" y="103" fill="#f8fafc" font-size="10.5" font-weight="600">Your appointment is on</text>
+            <text x="334" y="117" fill="#f8fafc" font-size="10.5" font-weight="600">November 20th.</text>
+            <text x="334" y="136" fill="#94a3b8" font-size="9.5">Su cita es el 20 de</text>
+            <text x="334" y="149" fill="#94a3b8" font-size="9.5">noviembre.</text>
+            <rect x="326" y="170" width="172" height="72" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="334" y="191" fill="#f8fafc" font-size="10.5" font-weight="600">Take 500 mg twice a day.</text>
+            <text x="334" y="210" fill="#94a3b8" font-size="9.5">Tome 500 mg dos veces</text>
+            <text x="334" y="224" fill="#94a3b8" font-size="9.5">al día.</text>
+            <rect x="514" y="52" width="188" height="200" rx="8" fill="rgba(30,41,59,0.48)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="526" y="70" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="0.6">ESPAÑOL</text>
+            <line x1="522" y1="78" x2="694" y2="78" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+            <rect x="522" y="86" width="172" height="76" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="530" y="103" fill="#f8fafc" font-size="10.5" font-weight="600">Su cita es el 20 de</text>
+            <text x="530" y="117" fill="#f8fafc" font-size="10.5" font-weight="600">noviembre.</text>
+            <text x="530" y="136" fill="#94a3b8" font-size="9.5">Your appointment is on</text>
+            <text x="530" y="149" fill="#94a3b8" font-size="9.5">November 20th.</text>
+            <rect x="522" y="170" width="172" height="72" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="530" y="188" fill="#f8fafc" font-size="10.5" font-weight="600">Tome 500 mg dos</text>
+            <text x="530" y="202" fill="#f8fafc" font-size="10.5" font-weight="600">veces al día.</text>
+            <text x="530" y="221" fill="#94a3b8" font-size="9.5">Take 500 mg twice a day.</text>
+          </svg>
+        </div>
+
+        <div class="ss-wrap app-wrap lang-en" title="Illustration: outgoing audio from any calling app (Zoom, Teams, browser, or softphone) flows to MEDDESK, which transcribes into two lanes, English and Spanish.">
+          <svg class="ss-figure app-figure" viewBox="0 0 720 272" role="img" aria-label="Illustration: any calling app (Zoom, Teams, Browser, Softphone) sends PC audio to MEDDESK, which displays transcription in ENGLISH and ESPAÑOL lanes" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, system-ui, sans-serif">
+            <title>Any calling app sends PC audio to MEDDESK with live transcription in ENGLISH and ESPAÑOL lanes</title>
+            <rect x="8" y="10" width="186" height="252" rx="10" fill="rgba(30,41,59,0.55)" stroke="rgba(148,163,184,0.25)" stroke-width="1.5"/>
+            <path d="M18 10 h166 a10 10 0 0 1 10 10 v22 h-186 v-22 a10 10 0 0 1 10 -10 z" fill="rgba(15,23,42,0.9)"/>
+            <line x1="8" y1="42" x2="194" y2="42" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+            <circle cx="22" cy="26" r="3" fill="#f87171"/>
+            <circle cx="32" cy="26" r="3" fill="#fbbf24"/>
+            <circle cx="42" cy="26" r="3" fill="#34d399"/>
+            <text x="54" y="30" fill="#f8fafc" font-size="11" font-weight="600">Active call</text>
+            <rect x="20" y="56" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="58" y="80" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Zoom</text>
+            <rect x="106" y="56" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="144" y="80" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Teams</text>
+            <rect x="20" y="106" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="58" y="130" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Browser</text>
+            <rect x="106" y="106" width="76" height="40" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+            <text x="144" y="130" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Softphone</text>
+            <text x="101" y="166" fill="#94a3b8" font-size="10" text-anchor="middle">Webex · Meet · agency app</text>
+            <rect x="24" y="184" width="154" height="60" rx="8" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+            <path d="M44 207 h7 l9 -8 v30 l-9 -8 h-7 z" fill="#38bdf8"/>
+            <path d="M66 206 a11 11 0 0 1 0 16" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M72 200 a19 19 0 0 1 0 28" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+            <path d="M78 195 a26 26 0 0 1 0 38" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <text x="92" y="211" fill="#f8fafc" font-size="10.5" font-weight="600">Speaker audio</text>
+            <text x="92" y="225" fill="#94a3b8" font-size="9.5">No mic used</text>
+            <rect x="200" y="96" width="100" height="24" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="250" y="112" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">PC audio</text>
+            <line x1="204" y1="136" x2="292" y2="136" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="289,128 302,136 289,144" fill="#38bdf8"/>
+            <text x="250" y="156" fill="#94a3b8" font-size="9.5" text-anchor="middle">Headphones</text>
+            <text x="250" y="169" fill="#94a3b8" font-size="9.5" text-anchor="middle">&amp; speakers</text>
+            <rect x="308" y="10" width="404" height="252" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>
+            <path d="M318 10 h384 a10 10 0 0 1 10 10 v22 h-404 v-22 a10 10 0 0 1 10 -10 z" fill="rgba(30,41,59,0.75)"/>
+            <line x1="308" y1="42" x2="712" y2="42" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+            <circle cx="324" cy="26" r="4.5" fill="#38bdf8"/>
+            <text x="336" y="30" fill="#f8fafc" font-size="12" font-weight="700" letter-spacing="0.5">MEDDESK</text>
+            <text x="698" y="30" fill="#34d399" font-size="9.5" text-anchor="end">Local transcription</text>
+            <rect x="318" y="52" width="188" height="200" rx="8" fill="rgba(30,41,59,0.48)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="330" y="70" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="0.6">ENGLISH</text>
+            <line x1="326" y1="78" x2="498" y2="78" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+            <rect x="326" y="86" width="172" height="76" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="334" y="103" fill="#f8fafc" font-size="10.5" font-weight="600">Your appointment is on</text>
+            <text x="334" y="117" fill="#f8fafc" font-size="10.5" font-weight="600">November 20th.</text>
+            <text x="334" y="136" fill="#94a3b8" font-size="9.5">Su cita es el 20 de</text>
+            <text x="334" y="149" fill="#94a3b8" font-size="9.5">noviembre.</text>
+            <rect x="326" y="170" width="172" height="72" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="334" y="191" fill="#f8fafc" font-size="10.5" font-weight="600">Take 500 mg twice a day.</text>
+            <text x="334" y="210" fill="#94a3b8" font-size="9.5">Tome 500 mg dos veces</text>
+            <text x="334" y="224" fill="#94a3b8" font-size="9.5">al día.</text>
+            <rect x="514" y="52" width="188" height="200" rx="8" fill="rgba(30,41,59,0.48)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="526" y="70" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="0.6">ESPAÑOL</text>
+            <line x1="522" y1="78" x2="694" y2="78" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+            <rect x="522" y="86" width="172" height="76" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="530" y="103" fill="#f8fafc" font-size="10.5" font-weight="600">Su cita es el 20 de</text>
+            <text x="530" y="117" fill="#f8fafc" font-size="10.5" font-weight="600">noviembre.</text>
+            <text x="530" y="136" fill="#94a3b8" font-size="9.5">Your appointment is on</text>
+            <text x="530" y="149" fill="#94a3b8" font-size="9.5">November 20th.</text>
+            <rect x="522" y="170" width="172" height="72" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+            <text x="530" y="188" fill="#f8fafc" font-size="10.5" font-weight="600">Tome 500 mg dos</text>
+            <text x="530" y="202" fill="#f8fafc" font-size="10.5" font-weight="600">veces al día.</text>
+            <text x="530" y="221" fill="#94a3b8" font-size="9.5">Take 500 mg twice a day.</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacidad" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Arquitectura privada</span>
+          <span class="lang-en">Private by design</span>
+        </span>
+        <h2>
+          <span class="lang-es">Privacidad primero</span>
+          <span class="lang-en">Privacy first</span>
+        </h2>
+      </div>
+      <div class="privacy-panel">
+        <div class="privacy-header">
+          <div class="shield-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <strong style="font-size:1.06rem;">
+              <span class="lang-es">El audio de tus llamadas nunca sale de tu equipo</span>
+              <span class="lang-en">Your call audio never leaves your device</span>
+            </strong>
+            <div style="color:var(--muted);font-size:0.9rem;">
+              <span class="lang-es">Procesamiento local pensado para cuidar la confidencialidad clínica</span>
+              <span class="lang-en">Local processing built around clinical confidentiality</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-grid lang-es">
+          <div class="privacy-item">
+            <strong>La transcripción ocurre en tu computadora</strong>
+            <span>El audio de la llamada se convierte en texto dentro de tu equipo; el audio no se envía a internet ni se guarda.</span>
+          </div>
+          <div class="privacy-item">
+            <strong>Tú decides sobre la traducción</strong>
+            <span>La traducción puede funcionar completamente en tu equipo. Funciones opcionales (traducción con IA, búsqueda de medicamentos) consultan servicios en línea solo con el texto que eliges.</span>
+          </div>
+          <div class="privacy-item">
+            <strong>Sin grabaciones</strong>
+            <span>MEDDESK no guarda el audio de tus llamadas. Para iniciar sesión solo usamos tu correo y un identificador de tu equipo.</span>
+          </div>
+        </div>
+
+        <div class="privacy-grid lang-en">
+          <div class="privacy-item">
+            <strong>Transcription happens on your computer</strong>
+            <span>Call audio is converted into text locally on your device; audio is never sent to the internet or saved.</span>
+          </div>
+          <div class="privacy-item">
+            <strong>You stay in control of translation</strong>
+            <span>Translation can run completely on your computer. Optional features (AI-assisted translation, medication lookup) query online services only with the text you choose.</span>
+          </div>
+          <div class="privacy-item">
+            <strong>No recordings</strong>
+            <span>MEDDESK does not record or store your call audio. To sign in, we only use your email address and a device identifier.</span>
+          </div>
+        </div>
+
+        <p class="privacy-foot lang-es">
+          MEDDESK es una herramienta de apoyo para intérpretes profesionales. El cumplimiento de HIPAA depende también de las políticas de tu agencia y de cómo uses cada función.
+        </p>
+        <p class="privacy-foot lang-en">
+          MEDDESK is a support tool for professional interpreters. HIPAA compliance also depends on your agency's policies and how you choose to use each feature.
+        </p>
+      </div>
+    </section>
+
+    <section id="por-que" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Nuestra filosofía</span>
+          <span class="lang-en">Our philosophy</span>
+        </span>
+        <h2>
+          <span class="lang-es">Por qué existe MEDDESK</span>
+          <span class="lang-en">Why MEDDESK exists</span>
+        </h2>
+      </div>
       <div class="story-box">
         <p>
           <span class="lang-es">Hoy se habla mucho de sistemas de inteligencia artificial pensados para reemplazar al intérprete. Quienes trabajamos en llamadas médicas sabemos que interpretar no consiste en cambiar unas palabras por otras: una máquina puede perder el contexto, la intención, el tono, las emociones y los matices culturales, y no se detiene a pedir una aclaración cuando algo no tiene sentido. En una consulta médica, eso pone en riesgo la seguridad, la dignidad y la humanidad de los pacientes con dominio limitado del inglés (LEP), además del trabajo de los intérpretes profesionales.</span>
@@ -459,330 +1469,105 @@
           <span class="lang-es">Durante la llamada, puede ayudarte con parte de la carga mecánica: mantener a la vista lo que se acaba de decir en ambos idiomas y consultar términos médicos o medicamentos cuando los necesites. El criterio, la voz y la sensibilidad siguen siendo tuyos.</span>
           <span class="lang-en">During a call, it can help carry part of the mechanical load—keeping what was just said visible in both languages and letting you look up medical terms or medications when you need them. The judgment, voice, and human sensitivity remain yours.</span>
         </p>
-        <p class="story-note">
-          <span class="lang-es">De intérprete a intérprete: esta herramienta fue creada por un intérprete médico que la usa a diario en sus llamadas desde hace más de un año, y cada función responde a necesidades reales del turno.</span>
-          <span class="lang-en">From one interpreter to another: this tool was created by a medical interpreter who has used it daily on calls for over a year, and every feature comes from real needs on the job.</span>
-        </p>
-      </div>
-    </section>
-
-    <section id="como-funciona">
-      <h2>
-        <span class="lang-es">Mira cómo funciona</span>
-        <span class="lang-en">See how it works</span>
-      </h2>
-      <div class="video-wrap">
-        <video class="lang-es" controls playsinline preload="metadata" poster="meddesk-video-v7.jpg">
-          <source src="meddesk-video-v7.mp4" type="video/mp4">
-          <a href="meddesk-video-v7.mp4">meddesk-video-v7.mp4</a>
-        </video>
-        <video class="lang-en" controls playsinline preload="metadata" poster="meddesk-video-v7-en.jpg">
-          <source src="meddesk-video-v7-en.mp4" type="video/mp4">
-          <a href="meddesk-video-v7-en.mp4">meddesk-video-v7-en.mp4</a>
-        </video>
-      </div>
-    </section>
-
-    <section>
-      <h2>
-        <span class="lang-es">Funciona con cualquier programa de llamadas</span>
-        <span class="lang-en">Works with any calling app</span>
-      </h2>
-      <div class="card">
-        <p class="compat-lead lang-es">
-          MEDDESK no es una extensión del navegador: escucha directamente el sonido que sale de la computadora —audífonos y altavoces a la vez— y lo transcribe en dos carriles, inglés y español. Por eso funciona con cualquier programa que suene en la PC: Zoom, Microsoft Teams, Webex, Google Meet, una llamada en el navegador, o el softphone o la plataforma de su agencia. No hace falta instalar nada en esos programas ni conectarse a ellos. Tampoco usa su micrófono: captura solo el sonido de salida del médico y del paciente, y la transcripción ocurre en la computadora.
-        </p>
-        <p class="compat-lead lang-en">
-          MEDDESK is not a browser extension: it listens directly to the sound coming out of your computer—headphones and speakers at the same time—and transcribes it into two lanes, English and Spanish. That means it works with any app playing audio on your PC: Zoom, Microsoft Teams, Webex, Google Meet, a call in your browser, or your agency's softphone or calling platform. There is nothing to install inside those apps and no integration to connect. It does not use your microphone either: it only captures the outgoing audio from the doctor and patient, and transcription happens on your computer.
-        </p>
-        <ul class="compat-list lang-es">
-          <li>Sin extensiones ni complementos</li>
-          <li>Escucha audífonos y altavoces a la vez</li>
-          <li>No usa su micrófono: solo la voz del médico y del paciente</li>
-        </ul>
-        <ul class="compat-list lang-en">
-          <li>No browser extensions or add-ons</li>
-          <li>Listens to headphones and speakers at the same time</li>
-          <li>Does not use your microphone: only the doctor's and patient's voices</li>
-        </ul>
-        <div class="ss-wrap app-wrap lang-es" title="Ilustración: el sonido saliente de cualquier programa de llamadas (Zoom, Teams, navegador o softphone) pasa a MEDDESK, que transcribe en dos carriles, inglés y español.">
-          <svg class="ss-figure app-figure" viewBox="0 0 720 272" role="img" aria-label="Ilustración: cualquier programa de llamadas (Zoom, Teams, Navegador, Softphone) envía el sonido de la PC a MEDDESK, que muestra la transcripción en carriles ENGLISH y ESPAÑOL" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
-            <title>Cualquier programa de llamadas envía el sonido de la PC a MEDDESK con transcripción en carriles ENGLISH y ESPAÑOL</title>
-            <!-- Ventana genérica de llamada -->
-            <rect x="8" y="10" width="186" height="252" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
-            <path d="M18 10 h166 a10 10 0 0 1 10 10 v22 h-186 v-22 a10 10 0 0 1 10 -10 z" fill="var(--surface)"/>
-            <line x1="8" y1="42" x2="194" y2="42" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="22" cy="26" r="3" fill="var(--border)"/>
-            <circle cx="32" cy="26" r="3" fill="var(--border)"/>
-            <circle cx="42" cy="26" r="3" fill="var(--border)"/>
-            <text x="54" y="30" fill="currentColor" font-size="11" font-weight="600">Llamada en curso</text>
-            <rect x="20" y="56" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="58" y="80" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Zoom</text>
-            <rect x="106" y="56" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="144" y="80" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Teams</text>
-            <rect x="20" y="106" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="58" y="130" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Navegador</text>
-            <rect x="106" y="106" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="144" y="130" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Softphone</text>
-            <text x="101" y="166" fill="var(--muted)" font-size="10" text-anchor="middle">Webex · Meet · plataforma</text>
-            <rect x="24" y="184" width="154" height="60" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <path d="M44 207 h7 l9 -8 v30 l-9 -8 h-7 z" fill="var(--accent)"/>
-            <path d="M66 206 a11 11 0 0 1 0 16" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M72 200 a19 19 0 0 1 0 28" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
-            <path d="M78 195 a26 26 0 0 1 0 38" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-            <text x="92" y="211" fill="currentColor" font-size="10.5" font-weight="600">Audio saliente</text>
-            <text x="92" y="225" fill="var(--muted)" font-size="9.5">Sin micrófono</text>
-            <!-- Flecha: Sonido de la PC -->
-            <rect x="200" y="96" width="100" height="24" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="250" y="112" fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle">Sonido de la PC</text>
-            <line x1="204" y1="136" x2="292" y2="136" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="289,128 302,136 289,144" fill="var(--accent)"/>
-            <text x="250" y="156" fill="var(--muted)" font-size="9.5" text-anchor="middle">Audífonos</text>
-            <text x="250" y="169" fill="var(--muted)" font-size="9.5" text-anchor="middle">y altavoces</text>
-            <!-- Ventana MEDDESK -->
-            <rect x="308" y="10" width="404" height="252" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <path d="M318 10 h384 a10 10 0 0 1 10 10 v22 h-404 v-22 a10 10 0 0 1 10 -10 z" fill="var(--surface-alt)"/>
-            <line x1="308" y1="42" x2="712" y2="42" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="324" cy="26" r="4.5" fill="var(--accent)"/>
-            <text x="336" y="30" fill="currentColor" font-size="12" font-weight="700" letter-spacing="0.5">MEDDESK</text>
-            <text x="698" y="30" fill="var(--muted)" font-size="9.5" text-anchor="end">Transcripción local</text>
-            <!-- Carril ENGLISH -->
-            <rect x="318" y="52" width="188" height="200" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>
-            <text x="330" y="70" fill="var(--accent)" font-size="10.5" font-weight="700" letter-spacing="0.6">ENGLISH</text>
-            <line x1="326" y1="78" x2="498" y2="78" stroke="var(--border)" stroke-width="1"/>
-            <rect x="326" y="86" width="172" height="76" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="334" y="103" fill="currentColor" font-size="10.5" font-weight="600">Your appointment is on</text>
-            <text x="334" y="117" fill="currentColor" font-size="10.5" font-weight="600">November 20th.</text>
-            <text x="334" y="136" fill="var(--muted)" font-size="9.5">Su cita es el 20 de</text>
-            <text x="334" y="149" fill="var(--muted)" font-size="9.5">noviembre.</text>
-            <rect x="326" y="170" width="172" height="72" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="334" y="191" fill="currentColor" font-size="10.5" font-weight="600">Take 500 mg twice a day.</text>
-            <text x="334" y="210" fill="var(--muted)" font-size="9.5">Tome 500 mg dos veces</text>
-            <text x="334" y="224" fill="var(--muted)" font-size="9.5">al día.</text>
-            <!-- Carril ESPAÑOL -->
-            <rect x="514" y="52" width="188" height="200" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>
-            <text x="526" y="70" fill="var(--accent)" font-size="10.5" font-weight="700" letter-spacing="0.6">ESPAÑOL</text>
-            <line x1="522" y1="78" x2="694" y2="78" stroke="var(--border)" stroke-width="1"/>
-            <rect x="522" y="86" width="172" height="76" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="530" y="103" fill="currentColor" font-size="10.5" font-weight="600">Su cita es el 20 de</text>
-            <text x="530" y="117" fill="currentColor" font-size="10.5" font-weight="600">noviembre.</text>
-            <text x="530" y="136" fill="var(--muted)" font-size="9.5">Your appointment is on</text>
-            <text x="530" y="149" fill="var(--muted)" font-size="9.5">November 20th.</text>
-            <rect x="522" y="170" width="172" height="72" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="530" y="188" fill="currentColor" font-size="10.5" font-weight="600">Tome 500 mg dos</text>
-            <text x="530" y="202" fill="currentColor" font-size="10.5" font-weight="600">veces al día.</text>
-            <text x="530" y="221" fill="var(--muted)" font-size="9.5">Take 500 mg twice a day.</text>
-          </svg>
-        </div>
-        <div class="ss-wrap app-wrap lang-en" title="Illustration: outgoing audio from any calling app (Zoom, Teams, browser, or softphone) flows to MEDDESK, which transcribes into two lanes, English and Spanish.">
-          <svg class="ss-figure app-figure" viewBox="0 0 720 272" role="img" aria-label="Illustration: any calling app (Zoom, Teams, Browser, Softphone) sends PC audio to MEDDESK, which displays transcription in ENGLISH and ESPAÑOL lanes" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
-            <title>Any calling app sends PC audio to MEDDESK with live transcription in ENGLISH and ESPAÑOL lanes</title>
-            <!-- Generic calling app window -->
-            <rect x="8" y="10" width="186" height="252" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
-            <path d="M18 10 h166 a10 10 0 0 1 10 10 v22 h-186 v-22 a10 10 0 0 1 10 -10 z" fill="var(--surface)"/>
-            <line x1="8" y1="42" x2="194" y2="42" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="22" cy="26" r="3" fill="var(--border)"/>
-            <circle cx="32" cy="26" r="3" fill="var(--border)"/>
-            <circle cx="42" cy="26" r="3" fill="var(--border)"/>
-            <text x="54" y="30" fill="currentColor" font-size="11" font-weight="600">Active call</text>
-            <rect x="20" y="56" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="58" y="80" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Zoom</text>
-            <rect x="106" y="56" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="144" y="80" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Teams</text>
-            <rect x="20" y="106" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="58" y="130" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Browser</text>
-            <rect x="106" y="106" width="76" height="40" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="144" y="130" fill="currentColor" font-size="11.5" font-weight="600" text-anchor="middle">Softphone</text>
-            <text x="101" y="166" fill="var(--muted)" font-size="10" text-anchor="middle">Webex · Meet · agency app</text>
-            <rect x="24" y="184" width="154" height="60" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <path d="M44 207 h7 l9 -8 v30 l-9 -8 h-7 z" fill="var(--accent)"/>
-            <path d="M66 206 a11 11 0 0 1 0 16" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M72 200 a19 19 0 0 1 0 28" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
-            <path d="M78 195 a26 26 0 0 1 0 38" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-            <text x="92" y="211" fill="currentColor" font-size="10.5" font-weight="600">Speaker audio</text>
-            <text x="92" y="225" fill="var(--muted)" font-size="9.5">No mic used</text>
-            <!-- Arrow: PC audio -->
-            <rect x="200" y="96" width="100" height="24" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="250" y="112" fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle">PC audio</text>
-            <line x1="204" y1="136" x2="292" y2="136" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="289,128 302,136 289,144" fill="var(--accent)"/>
-            <text x="250" y="156" fill="var(--muted)" font-size="9.5" text-anchor="middle">Headphones</text>
-            <text x="250" y="169" fill="var(--muted)" font-size="9.5" text-anchor="middle">&amp; speakers</text>
-            <!-- MEDDESK window -->
-            <rect x="308" y="10" width="404" height="252" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <path d="M318 10 h384 a10 10 0 0 1 10 10 v22 h-404 v-22 a10 10 0 0 1 10 -10 z" fill="var(--surface-alt)"/>
-            <line x1="308" y1="42" x2="712" y2="42" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="324" cy="26" r="4.5" fill="var(--accent)"/>
-            <text x="336" y="30" fill="currentColor" font-size="12" font-weight="700" letter-spacing="0.5">MEDDESK</text>
-            <text x="698" y="30" fill="var(--muted)" font-size="9.5" text-anchor="end">Local transcription</text>
-            <!-- ENGLISH lane -->
-            <rect x="318" y="52" width="188" height="200" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>
-            <text x="330" y="70" fill="var(--accent)" font-size="10.5" font-weight="700" letter-spacing="0.6">ENGLISH</text>
-            <line x1="326" y1="78" x2="498" y2="78" stroke="var(--border)" stroke-width="1"/>
-            <rect x="326" y="86" width="172" height="76" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="334" y="103" fill="currentColor" font-size="10.5" font-weight="600">Your appointment is on</text>
-            <text x="334" y="117" fill="currentColor" font-size="10.5" font-weight="600">November 20th.</text>
-            <text x="334" y="136" fill="var(--muted)" font-size="9.5">Su cita es el 20 de</text>
-            <text x="334" y="149" fill="var(--muted)" font-size="9.5">noviembre.</text>
-            <rect x="326" y="170" width="172" height="72" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="334" y="191" fill="currentColor" font-size="10.5" font-weight="600">Take 500 mg twice a day.</text>
-            <text x="334" y="210" fill="var(--muted)" font-size="9.5">Tome 500 mg dos veces</text>
-            <text x="334" y="224" fill="var(--muted)" font-size="9.5">al día.</text>
-            <!-- ESPAÑOL lane -->
-            <rect x="514" y="52" width="188" height="200" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>
-            <text x="526" y="70" fill="var(--accent)" font-size="10.5" font-weight="700" letter-spacing="0.6">ESPAÑOL</text>
-            <line x1="522" y1="78" x2="694" y2="78" stroke="var(--border)" stroke-width="1"/>
-            <rect x="522" y="86" width="172" height="76" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="530" y="103" fill="currentColor" font-size="10.5" font-weight="600">Su cita es el 20 de</text>
-            <text x="530" y="117" fill="currentColor" font-size="10.5" font-weight="600">noviembre.</text>
-            <text x="530" y="136" fill="var(--muted)" font-size="9.5">Your appointment is on</text>
-            <text x="530" y="149" fill="var(--muted)" font-size="9.5">November 20th.</text>
-            <rect x="522" y="170" width="172" height="72" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="530" y="188" fill="currentColor" font-size="10.5" font-weight="600">Tome 500 mg dos</text>
-            <text x="530" y="202" fill="currentColor" font-size="10.5" font-weight="600">veces al día.</text>
-            <text x="530" y="221" fill="var(--muted)" font-size="9.5">Take 500 mg twice a day.</text>
-          </svg>
+        <div class="story-callout">
+          <span class="lang-es"><strong>De intérprete a intérprete:</strong> esta herramienta fue creada por un intérprete médico que la usa a diario en sus llamadas desde hace más de un año, y cada función responde a necesidades reales del turno.</span>
+          <span class="lang-en"><strong>From one interpreter to another:</strong> this tool was created by a medical interpreter who has used it daily on calls for over a year, and every feature comes from real needs on the job.</span>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>
-        <span class="lang-es">Qué hace</span>
-        <span class="lang-en">What it does</span>
-      </h2>
-      <div class="grid">
-        <article class="card">
-          <h3>
-            <span class="lang-es">Transcripción en vivo en dos columnas</span>
-            <span class="lang-en">Live two-column transcription</span>
-          </h3>
-          <p>
-            <span class="lang-es">Separa inglés y español en tiempo real para seguir la conversación con claridad durante toda la llamada.</span>
-            <span class="lang-en">Separates English and Spanish in real time so you can follow every turn clearly throughout the call.</span>
-          </p>
-        </article>
-        <article class="card">
-          <h3>
-            <span class="lang-es">Traducción al instante</span>
-            <span class="lang-en">Instant translation</span>
-          </h3>
-          <p>
-            <span class="lang-es">Traduce bloques completos o términos puntuales entre inglés y español, funcionando también sin conexión.</span>
-            <span class="lang-en">Translates full segments or individual terms between English and Spanish, including offline support on your computer.</span>
-          </p>
-        </article>
-        <article class="card">
-          <h3>
-            <span class="lang-es">Búsqueda de términos médicos</span>
-            <span class="lang-en">Medical term lookup</span>
-          </h3>
-          <p>
-            <span class="lang-es">Consulta rápida de medicamentos, abreviaturas y vocabulario clínico sin perder el hilo de la sesión.</span>
-            <span class="lang-en">Quick lookup for medications, abbreviations, and clinical vocabulary without losing track of the session.</span>
-          </p>
-        </article>
-        <article class="card">
-          <h3>
-            <span class="lang-es">Notas de la llamada</span>
-            <span class="lang-en">Call notes</span>
-          </h3>
-          <p>
-            <span class="lang-es">Panel de apuntes integrado para anotar nombres, cifras y datos clave, listo para limpiar al colgar.</span>
-            <span class="lang-en">Built-in scratchpad to jot down names, numbers, and key details, ready to clear when the call ends.</span>
-          </p>
-        </article>
+    <section id="prueba" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Empieza sin riesgo</span>
+          <span class="lang-en">Start risk-free</span>
+        </span>
+        <h2>
+          <span class="lang-es">Prueba gratuita</span>
+          <span class="lang-en">Free trial</span>
+        </h2>
       </div>
-    </section>
+      <div class="trial-frame">
+        <div class="trial-banner">
+          <div class="trial-card">
+            <span class="lang-es">
+              <span class="bonus-pill">Inmediato</span>
+              <strong>3 días gratis al registrarte</strong>
+              <p>Descarga la aplicación, pulsa «Crear cuenta», confirma el código que llega a tu correo y comienza a probarla al instante.</p>
+            </span>
+            <span class="lang-en">
+              <span class="bonus-pill">Instant</span>
+              <strong>3 days free upon sign-up</strong>
+              <p>Download the app, click "Create account", enter the verification code sent to your email, and start right away.</p>
+            </span>
+          </div>
 
-    <section>
-      <h2>
-        <span class="lang-es">Privacidad</span>
-        <span class="lang-en">Privacy</span>
-      </h2>
-      <div class="privacy-box">
-        <div class="lang-es">
-          <p><strong>La transcripción ocurre en tu computadora.</strong> El audio de la llamada se convierte en texto dentro de tu equipo; el audio no se envía a internet ni se guarda.</p>
-          <p><strong>Tú decides sobre la traducción.</strong> La traducción puede funcionar completamente en tu equipo. Algunas funciones opcionales (traducción con IA, búsqueda de medicamentos) consultan servicios en línea con el texto que eliges.</p>
-          <p><strong>Sin grabaciones.</strong> MEDDESK no guarda el audio de tus llamadas. Para iniciar sesión solo usamos tu correo y un identificador de tu equipo.</p>
-          <p>MEDDESK es una herramienta de apoyo para intérpretes profesionales. El cumplimiento de HIPAA depende también de las políticas de tu agencia y de cómo uses cada función.</p>
-        </div>
-        <div class="lang-en">
-          <p><strong>Transcription happens on your computer.</strong> Call audio is converted into text locally on your device; audio is never sent to the internet or saved.</p>
-          <p><strong>You stay in control of translation.</strong> Translation can run completely on your computer. Optional features (AI-assisted translation, medication lookup) query online services only with the text you choose.</p>
-          <p><strong>No recordings.</strong> MEDDESK does not record or store your call audio. To sign in, we only use your email address and a device identifier.</p>
-          <p>MEDDESK is a support tool for professional interpreters. HIPAA compliance also depends on your agency's policies and how you choose to use each feature.</p>
-        </div>
-      </div>
-    </section>
+          <div class="trial-card is-bonus">
+            <span class="lang-es">
+              <span class="bonus-pill">Bonus</span>
+              <strong>7 días con código de vendedor</strong>
+              <p>Si un vendedor autorizado te compartió su código, escríbelo al crear tu cuenta para recibir 7 días completos de prueba.</p>
+            </span>
+            <span class="lang-en">
+              <span class="bonus-pill">Bonus</span>
+              <strong>7 days with a referral code</strong>
+              <p>If an authorized representative gave you a code, enter it during sign-up to unlock a full 7-day trial.</p>
+            </span>
+          </div>
 
-    <section>
-      <h2>
-        <span class="lang-es">Prueba gratuita</span>
-        <span class="lang-en">Free trial</span>
-      </h2>
-      <div class="trial-banner">
-        <div class="trial-item">
-          <span class="lang-es">
-            <strong>3 días gratis al registrarte</strong>
-            Descarga la aplicación, pulsa «Crear cuenta», confirma el código que llega a tu correo y comienza a probarla al instante.
-          </span>
-          <span class="lang-en">
-            <strong>3 days free upon sign-up</strong>
-            Download the app, click "Create account", enter the verification code sent to your email, and start right away.
-          </span>
-        </div>
-        <div class="trial-item">
-          <span class="lang-es">
-            <strong>7 días con código de vendedor</strong>
-            Si un vendedor autorizado te compartió su código, escríbelo al crear tu cuenta para recibir 7 días completos de prueba.
-          </span>
-          <span class="lang-en">
-            <strong>7 days with a referral code</strong>
-            If an authorized representative gave you a code, enter it during sign-up to unlock a full 7-day trial.
-          </span>
-        </div>
-        <div class="trial-cta">
-          <p class="trial-cta-lead">
-            <span class="lang-es">Pruébalo 3 días y decide por ti mismo</span>
-            <span class="lang-en">Try it for 3 days and decide for yourself</span>
-          </p>
-          <a class="btn-download" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
-            <span class="lang-es">Descargar y empezar prueba gratis</span>
-            <span class="lang-en">Download and start free trial</span>
-          </a>
-          <div class="meta-note">
-            <span class="lang-es">No hace falta tarjeta. Descárgalo, úsalo en tus llamadas reales y comprueba si te sirve.</span>
-            <span class="lang-en">No credit card required. Download it, try it on your real calls, and see if it works for you.</span>
+          <div class="trial-cta">
+            <p class="trial-cta-lead">
+              <span class="lang-es">Pruébalo 3 días y decide por ti mismo</span>
+              <span class="lang-en">Try it for 3 days and decide for yourself</span>
+            </p>
+            <a class="btn-download btn-download-sync" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+              <span class="lang-es">Descargar y empezar prueba gratis</span>
+              <span class="lang-en">Download and start free trial</span>
+            </a>
+            <div class="meta-note">
+              <span class="lang-es">No hace falta tarjeta. Descárgalo, úsalo en tus llamadas reales y comprueba si te sirve.</span>
+              <span class="lang-en">No credit card required. Download it, try it on your real calls, and see if it works for you.</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>
-        <span class="lang-es">Requisitos</span>
-        <span class="lang-en">System requirements</span>
-      </h2>
+    <section class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Requisitos técnicos</span>
+          <span class="lang-en">Specs</span>
+        </span>
+        <h2>
+          <span class="lang-es">Requisitos</span>
+          <span class="lang-en">System requirements</span>
+        </h2>
+      </div>
       <div class="card">
         <ul class="reqs">
           <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span class="lang-es">Windows 10 u 11 de 64 bits.</span>
             <span class="lang-en">Windows 10 or 11 (64-bit).</span>
           </li>
           <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span class="lang-es">Llamadas en inglés y español (por ahora). Para otros idiomas, contáctanos en <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a>.</span>
             <span class="lang-en">Calls in English and Spanish (for now). For other languages, contact us at <a href="mailto:medicalinterpreter2018@gmail.com">medicalinterpreter2018@gmail.com</a>.</span>
           </li>
           <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span class="lang-es">Google Chrome instalado.</span>
             <span class="lang-en">Google Chrome installed.</span>
           </li>
           <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span class="lang-es">Unos 3 GB de espacio libre en disco.</span>
             <span class="lang-en">About 3 GB of free disk space.</span>
           </li>
           <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span class="lang-es">Conexión a internet para iniciar sesión y validar tu acceso.</span>
             <span class="lang-en">Internet connection to sign in and verify access.</span>
           </li>
@@ -790,11 +1575,17 @@
       </div>
     </section>
 
-    <section>
-      <h2>
-        <span class="lang-es">Instalación paso a paso</span>
-        <span class="lang-en">Step-by-step installation</span>
-      </h2>
+    <section id="instalar" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">
+          <span class="lang-es">Guía rápida</span>
+          <span class="lang-en">Quick guide</span>
+        </span>
+        <h2>
+          <span class="lang-es">Instalación paso a paso</span>
+          <span class="lang-en">Step-by-step installation</span>
+        </h2>
+      </div>
       <div class="card">
         <ol class="steps">
           <li>
@@ -841,11 +1632,14 @@
       </div>
     </section>
 
-    <section>
-      <h2>
-        <span class="lang-es">Preguntas frecuentes</span>
-        <span class="lang-en">Frequently asked questions</span>
-      </h2>
+    <section id="faq" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>
+          <span class="lang-es">Preguntas frecuentes</span>
+          <span class="lang-en">Frequently asked questions</span>
+        </h2>
+      </div>
       <details>
         <summary>
           <span class="lang-es">¿Necesito instalar algún programa adicional de audio?</span>
@@ -888,7 +1682,7 @@
       </details>
     </section>
 
-    <section id="cierre">
+    <section id="cierre" class="reveal">
       <div class="closing-box">
         <h2>
           <span class="lang-es">De intérprete a intérprete</span>
@@ -898,10 +1692,14 @@
           <span class="lang-es">La mejor forma de saber si MEDDESK te ayuda en tu día a día es probarlo en tus propias llamadas. Tienes 3 días gratis al registrarte, sin tarjeta, para verlo con calma y decidir por ti mismo.</span>
           <span class="lang-en">The best way to know if MEDDESK helps in your day-to-day work is to try it on your own calls. You have 3 days free upon sign-up, with no card required, to test it at your own pace and decide for yourself.</span>
         </p>
-        <div class="cta-wrap">
-          <a class="btn-download" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
+        <div class="closing-actions">
+          <a class="btn-download btn-download-sync" href="https://github.com/Villalobos90/meddesk/releases/download/v4.1.5/MEDDESK_Setup.exe">
             <span class="lang-es">Descargar para Windows</span>
             <span class="lang-en">Download for Windows</span>
+          </a>
+          <a class="btn-secondary" href="https://wa.me/50488470284" target="_blank" rel="noopener">
+            <span class="lang-es">Escribir por WhatsApp</span>
+            <span class="lang-en">Message on WhatsApp</span>
           </a>
         </div>
       </div>
@@ -922,13 +1720,15 @@
 
   <script>
     (function () {
-      var dl = document.getElementById("downloadLink");
-      if (dl && typeof DOWNLOAD_URL === "string" && DOWNLOAD_URL) {
-        dl.href = DOWNLOAD_URL;
+      var dlLinks = document.querySelectorAll(".btn-download-sync");
+      if (typeof DOWNLOAD_URL === "string" && DOWNLOAD_URL) {
+        for (var d = 0; d < dlLinks.length; d++) {
+          dlLinks[d].href = DOWNLOAD_URL;
+        }
       }
+
       function applyLang(next) {
         next = next === "en" ? "en" : "es";
-        var current = document.body.getAttribute("data-lang") === "en" ? "en" : "es";
         document.body.setAttribute("data-lang", next);
         document.documentElement.setAttribute("lang", next);
         document.title = next === "en"
@@ -942,6 +1742,7 @@
         }
         try { localStorage.setItem("meddesk_web_lang", next); } catch (e) {}
       }
+
       var params = new URLSearchParams(window.location.search);
       var urlLang = params.get("lang");
       var savedLang = null;
@@ -951,12 +1752,32 @@
       } else if (savedLang === "en" || savedLang === "es") {
         applyLang(savedLang);
       }
+
       var btn = document.getElementById("langToggle");
       if (btn) {
         btn.addEventListener("click", function () {
           var current = document.body.getAttribute("data-lang") === "en" ? "en" : "es";
           applyLang(current === "es" ? "en" : "es");
         });
+      }
+
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add("is-visible");
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+        for (var j = 0; j < reveals.length; j++) {
+          io.observe(reveals[j]);
+        }
+      } else {
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add("is-visible");
+        }
       }
     })();
   </script>
