@@ -472,13 +472,13 @@
         <span class="lang-en">See how it works</span>
       </h2>
       <div class="video-wrap">
-        <video class="lang-es" controls playsinline preload="metadata" poster="meddesk-video-v5.jpg">
-          <source src="meddesk-video-v5.mp4" type="video/mp4">
-          <a href="meddesk-video-v5.mp4">meddesk-video-v5.mp4</a>
+        <video class="lang-es" controls playsinline preload="metadata" poster="meddesk-video-v6.jpg">
+          <source src="meddesk-video-v6.mp4" type="video/mp4">
+          <a href="meddesk-video-v6.mp4">meddesk-video-v6.mp4</a>
         </video>
-        <video class="lang-en" controls playsinline preload="metadata" poster="meddesk-video-v5-en.jpg">
-          <source src="meddesk-video-v5-en.mp4" type="video/mp4">
-          <a href="meddesk-video-v5-en.mp4">meddesk-video-v5-en.mp4</a>
+        <video class="lang-en" controls playsinline preload="metadata" poster="meddesk-video-v6-en.jpg">
+          <source src="meddesk-video-v6-en.mp4" type="video/mp4">
+          <a href="meddesk-video-v6-en.mp4">meddesk-video-v6-en.mp4</a>
         </video>
       </div>
     </section>
@@ -926,19 +926,36 @@
       if (dl && typeof DOWNLOAD_URL === "string" && DOWNLOAD_URL) {
         dl.href = DOWNLOAD_URL;
       }
+      function applyLang(next) {
+        next = next === "en" ? "en" : "es";
+        var current = document.body.getAttribute("data-lang") === "en" ? "en" : "es";
+        document.body.setAttribute("data-lang", next);
+        document.documentElement.setAttribute("lang", next);
+        document.title = next === "en"
+          ? "MEDDESK — Real-time support for medical interpretation"
+          : "MEDDESK — Apoyo en tiempo real para interpretación médica";
+        var videos = document.querySelectorAll("#como-funciona video");
+        for (var i = 0; i < videos.length; i++) {
+          if (!videos[i].classList.contains("lang-" + next) && !videos[i].paused) {
+            videos[i].pause();
+          }
+        }
+        try { localStorage.setItem("meddesk_web_lang", next); } catch (e) {}
+      }
+      var params = new URLSearchParams(window.location.search);
+      var urlLang = params.get("lang");
+      var savedLang = null;
+      try { savedLang = localStorage.getItem("meddesk_web_lang"); } catch (e) {}
+      if (urlLang === "en" || urlLang === "es") {
+        applyLang(urlLang);
+      } else if (savedLang === "en" || savedLang === "es") {
+        applyLang(savedLang);
+      }
       var btn = document.getElementById("langToggle");
       if (btn) {
         btn.addEventListener("click", function () {
           var current = document.body.getAttribute("data-lang") === "en" ? "en" : "es";
-          var next = current === "es" ? "en" : "es";
-          document.body.setAttribute("data-lang", next);
-          document.documentElement.setAttribute("lang", next);
-          var videos = document.querySelectorAll("#como-funciona video");
-          for (var i = 0; i < videos.length; i++) {
-            if (videos[i].classList.contains("lang-" + current) && !videos[i].paused) {
-              videos[i].pause();
-            }
-          }
+          applyLang(current === "es" ? "en" : "es");
         });
       }
     })();
